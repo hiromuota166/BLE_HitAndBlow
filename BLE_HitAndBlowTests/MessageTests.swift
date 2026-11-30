@@ -28,7 +28,8 @@ struct MessageTests {
           "blow": 0
         }
         """
-        let jsonData: Data = JSON.data(using: .utf8)!
+        
+        let jsonData: Data = try #require(JSON.data(using: .utf8))
         let decoded = try JSONDecoder().decode(GuessResult.self, from: jsonData)
         #expect(decoded == GuessResult(hit: 3, blow: 0))
     }
