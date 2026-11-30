@@ -25,7 +25,7 @@ struct MessageTests {
         let JSON = """
         {
           "hit": 3,
-          "blow": 0,
+          "blow": 0
         }
         """
         let jsonData: Data = JSON.data(using: .utf8)!
