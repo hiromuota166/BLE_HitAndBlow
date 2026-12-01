@@ -1,11 +1,17 @@
 name: Claude レビュー
 
 on:
+  # push（synchronize）のたびには動かさない。もう一度見てほしいときは PR に「/review」とコメントする
   pull_request:
-    types: [opened, synchronize, ready_for_review, reopened]
+    types: [opened, ready_for_review, reopened]
+  issue_comment:
+    types: [created]
 
 jobs:
   review:
+    if: |
+      github.event_name == 'pull_request' ||
+      (github.event.issue.pull_request && startsWith(github.event.comment.body, '/review'))
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -22,7 +28,7 @@ jobs:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           prompt: |
             REPO: ${{ github.repository }}
-            PR NUMBER: ${{ github.event.pull_request.number }}
+            PR NUMBER: ${{ github.event.pull_request.number || github.event.issue.number }}
 
             この PR は、Swift を手で書けるようになりたい人が手で書いたものです。
             CLAUDE.md の「一番大事なルール」と「レビューの仕方」に従ってレビューしてください。
