@@ -21,14 +21,14 @@ struct MessageTests {
     
     @Test("JSON から GuessResult に戻すと同じになる")
     func jsonToGuessResult() throws {
-        let JSON = """
+        let resultJson = """
         {
           "hit": 3,
           "blow": 0
         }
         """
         
-        let jsonData: Data = try #require(JSON.data(using: .utf8))
+        let jsonData: Data = try #require(resultJson.data(using: .utf8))
         let decoded = try JSONDecoder().decode(GuessResult.self, from: jsonData)
         #expect(decoded == GuessResult(hit: 3, blow: 0))
     }
