@@ -9,7 +9,6 @@ import Foundation
 import Testing
 @testable import BLE_HitAndBlow
 
-@MainActor
 struct MessageTests {
     @Test("GuessResult を JSON にして戻すと同じになる")
     func guessResultRoundTrip() throws {
