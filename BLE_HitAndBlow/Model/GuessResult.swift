@@ -9,3 +9,5 @@ struct GuessResult: Equatable {
     let hit: Int
     let blow: Int
 }
+
+extension GuessResult: Codable {}
